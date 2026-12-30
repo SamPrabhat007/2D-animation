@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>गाँव की प्यारी कहानी — एक मिनट की 2D Animation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17251d;color:#fff;font-family:system-ui,"Noto Sans Devanagari",sans-serif;display:grid;place-items:center;min-height:100vh}
+main{width:min(100vw,1100px);padding:12px}.stage{position:relative;aspect-ratio:16/9;overflow:hidden;border:3px solid #f4d58d;border-radius:18px;background:#9bd8e8}
+svg{width:100%;height:100%;display:block}.caption{position:absolute;left:4%;right:4%;bottom:4%;padding:12px 18px;text-align:center;border-radius:14px;background:#18251ddd;font-size:clamp(16px,2.6vw,28px);font-weight:700;min-height:54px}
+.hud{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:12px 2px}.hud button{border:0;border-radius:9px;padding:10px 18px;font-weight:700;background:#f4d58d;color:#253323;cursor:pointer}.bar{height:8px;background:#52675a;border-radius:9px;overflow:hidden;flex:1}.fill{height:100%;width:0;background:#f4d58d}#time{font-variant-numeric:tabular-nums}
+.sun{animation:sun 12s ease-in-out infinite alternate;transform-origin:850px 115px}.cloud{animation:cloud 24s linear infinite}.cloud.c2{animation-duration:32s;animation-delay:-10s}.leaves{animation:leaves 2s ease-in-out infinite alternate;transform-origin:center}.ramu{animation:bob 1.8s ease-in-out infinite}.goat{animation:goat 5s ease-in-out infinite alternate}.mango{animation:mango 2s ease-in-out infinite alternate}.bird{animation:bird 3s ease-in-out infinite alternate}
+@keyframes sun{to{transform:translate(-180px,25px)}}@keyframes cloud{from{transform:translateX(-240px)}to{transform:translateX(1100px)}}@keyframes leaves{to{transform:rotate(5deg)}}@keyframes bob{50%{transform:translateY(-5px)}}@keyframes goat{to{transform:translateX(35px)}}@keyframes mango{to{transform:translateY(5px)}}@keyframes bird{50%{transform:translate(35px,-12px)}}
+.scene{opacity:0;transition:opacity .7s}.scene.active{opacity:1}
+</style></head>
+<body><main><div class="stage">
+<svg viewBox="0 0 960 540" role="img" aria-label="रंगीन भारतीय गाँव, पेड़, घर और बच्चे का कार्टून दृश्य">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#72c9e6"/><stop offset="1" stop-color="#e6f4c8"/></linearGradient><linearGradient id="ground" x2="0" y2="1"><stop stop-color="#83bd62"/><stop offset="1" stop-color="#4d8d4d"/></linearGradient></defs>
+<rect width="960" height="540" fill="url(#sky)"/><circle class="sun" cx="850" cy="115" r="53" fill="#ffd76b"/>
+<g class="cloud" fill="#fff" opacity=".9"><ellipse cx="160" cy="105" rx="55" ry="19"/><circle cx="130" cy="95" r="25"/><circle cx="165" cy="86" r="30"/><circle cx="195" cy="100" r="22"/></g>
+<g class="cloud c2" fill="#fff" opacity=".75"><ellipse cx="560" cy="150" rx="58" ry="18"/><circle cx="530" cy="140" r="24"/><circle cx="565" cy="130" r="28"/></g>
+<path d="M0 315 Q180 235 350 310 T700 290 T960 300 V540 H0Z" fill="#9bc77b"/><rect y="365" width="960" height="175" fill="url(#ground)"/>
+<!-- village huts --><g><path d="M55 330 L145 250 L235 330Z" fill="#a95f37"/><rect x="75" y="330" width="140" height="110" rx="4" fill="#e8bd7c"/><rect x="125" y="365" width="42" height="75" fill="#75452e"/><rect x="88" y="348" width="25" height="27" fill="#8bd3df"/><path d="M720 330 L810 255 L900 330Z" fill="#a95f37"/><rect x="740" y="330" width="140" height="110" fill="#edc889"/><rect x="790" y="365" width="42" height="75" fill="#75452e"/></g>
+<!-- tree --><path d="M470 360 Q485 285 465 220 L505 220 Q488 295 520 360Z" fill="#80502d"/><g class="leaves" fill="#397e43"><circle cx="485" cy="190" r="80"/><circle cx="425" cy="225" r="55"/><circle cx="545" cy="230" r="60"/><circle cx="470" cy="145" r="52"/></g><g class="mango" fill="#f6b72e"><ellipse cx="440" cy="205" rx="10" ry="15"/><ellipse cx="525" cy="180" rx="10" ry="15"/><ellipse cx="490" cy="245" rx="10" ry="15"/></g>
+<!-- path --><path d="M380 540 Q440 440 520 430 Q590 420 650 540Z" fill="#d9b77c"/>
+<!-- Ramu character --><g class="ramu" transform="translate(330 340)"><circle cx="0" cy="0" r="25" fill="#9b5c37"/><path d="M-24 -7 Q-15 -38 15 -27 Q27 -18 23 -5Z" fill="#30251e"/><circle cx="-8" cy="0" r="3" fill="#201b19"/><circle cx="9" cy="0" r="3" fill="#201b19"/><path d="M-7 12 Q0 18 8 11" stroke="#6b2720" stroke-width="3" fill="none"/><path d="M-23 28 Q0 15 23 28 L28 100 L-28 100Z" fill="#e35e3e"/><path d="M-22 43 L-48 72 M22 43 L47 63" stroke="#9b5c37" stroke-width="12" stroke-linecap="round"/><path d="M-18 100 L-22 145 M18 100 L24 145" stroke="#4a3c32" stroke-width="13" stroke-linecap="round"/><path d="M-35 145h25 M12 145h25" stroke="#35271f" stroke-width="9" stroke-linecap="round"/></g>
+<!-- basket --><path d="M570 430h70l-10 55h-50z" fill="#b8793e" stroke="#714522" stroke-width="5"/><path d="M580 430q25 -40 50 0" fill="none" stroke="#714522" stroke-width="5"/>
+<g class="goat" transform="translate(700 400)"><ellipse cx="0" cy="0" rx="36" ry="22" fill="#f7f0dc"/><circle cx="30" cy="-18" r="17" fill="#f7f0dc"/><path d="M22 -33l-10 -18 M39 -32l12 -18" stroke="#75543a" stroke-width="5"/><path d="M-20 17v29 M10 17v29" stroke="#59422e" stroke-width="7"/><circle cx="35" cy="-20" r="2.5" fill="#222"/></g>
+<g class="bird" fill="#354d3e"><path d="M280 190q12 -14 24 0q12 -14 24 0" fill="none" stroke="#354d3e" stroke-width="4"/></g>
+<g fill="#fff" opacity=".8"><circle cx="80" cy="470" r="3"/><circle cx="250" cy="500" r="4"/><circle cx="860" cy="470" r="3"/></g>
+</svg><div class="caption" id="caption">एक छोटे से गाँव में रहता था रामू…</div></div>
+<div class="hud"><button id="play">▶ चलाएँ</button><div class="bar"><div class="fill" id="fill"></div></div><span id="time">00:00 / 01:00</span><button id="restart">↻ फिर से</button></div></main>
+<script>
+const lines=[
+"एक छोटे से गाँव में रहता था रामू। उसे आम बहुत पसंद थे।",
+"एक सुबह उसने पेड़ पर लटका सबसे मीठा आम देखा।",
+"रामू उछला… लेकिन आम हाथ नहीं आया! धप्प! वह घास पर गिर पड़ा।",
+"तभी उसकी दादी बोलीं— बेटा, ताकत से नहीं, समझदारी से काम लो।",
+"रामू बाँस की छड़ी लाया और धीरे से आम नीचे गिरा दिया।",
+"आम टोकरी में गिरा। रामू मुस्कुराया और दादी के साथ बाँटने चला।"
+];
+let elapsed=0,playing=false,last=0,raf=0;const caption=document.getElementById('caption'),fill=document.getElementById('fill'),time=document.getElementById('time'),btn=document.getElementById('play');
+function draw(){const s=Math.min(5,Math.floor(elapsed/10));caption.textContent=lines[s];fill.style.width=(elapsed/60*100)+'%';time.textContent='00:'+String(Math.floor(elapsed)).padStart(2,'0')+' / 01:00';}
+function tick(t){if(!playing)return;if(last)elapsed+=(t-last)/1000;last=t;if(elapsed>=60){elapsed=60;playing=false;btn.textContent='▶ फिर चलाएँ';}draw();if(playing)raf=requestAnimationFrame(tick);}
+btn.onclick=()=>{if(playing){playing=false;cancelAnimationFrame(raf);btn.textContent='▶ जारी रखें';last=0;}else{if(elapsed>=60)elapsed=0;playing=true;btn.textContent='Ⅱ रोकें';last=0;raf=requestAnimationFrame(tick);}};
+document.getElementById('restart').onclick=()=>{playing=false;cancelAnimationFrame(raf);elapsed=0;last=0;draw();btn.textContent='▶ चलाएँ';};draw();
+</script></body></html>
