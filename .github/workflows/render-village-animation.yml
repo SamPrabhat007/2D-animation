@@ -1,0 +1,27 @@
+name: Render 1-minute Hindi village animation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install renderer dependencies
+        run: pip install pillow cairosvg imageio-ffmpeg
+      - name: Render MP4
+        run: python animation/render.py
+      - name: Upload MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: ramu-village-story-mp4
+          path: animation/output/ramu-village-story.mp4
+          retention-days: 14
