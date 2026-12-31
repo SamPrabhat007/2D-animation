@@ -18,7 +18,7 @@ Unless the user specifies otherwise:
 - **Visual style:** Colourful hand-drawn 2D cartoon / illustrated storybook animation, clean outlines, expressive faces, warm colours, layered backgrounds, readable silhouettes, and gentle texture.
 - **Audience:** Family-friendly; no graphic violence, cruelty, or adult themes.
 - **Video duration:** 60 seconds by default.
-- **Scene length:** Six scenes of about 10 seconds each for a one-minute story.
+- **Scene length:** About 20 seconds per scene by default. For a one-minute story, use three scenes of about 20 seconds each unless the user requests a different scene count.
 - **Aspect ratio:** 16:9 landscape by default; use 9:16 when the user asks for Shorts or vertical video.
 - **Frame rate / export:** 24 or 30 FPS; MP4 H.264, 1080p where possible.
 
@@ -78,7 +78,7 @@ For each scene provide:
 - Sound effects and ambience.
 - Transition into the next scene.
 
-For a 60-second story, use six 10-second scenes. Adjust scene count and timing when the user requests a different duration.
+For a 60-second story, use three 20-second scenes by default. Each scene should have a clear internal progression (for example: setup, character action, reaction/payoff) rather than one static action stretched across 20 seconds. Adjust scene count and timing when the user requests a different duration.
 
 ### 5. Write image-generation prompts
 
@@ -95,7 +95,7 @@ Do not ask an image generator to render long dialogue or complicated written tex
 
 ### 6. Write image-to-video prompts
 
-For every scene, describe movement rather than merely restating the still image:
+For every scene (about 20 seconds by default), describe movement rather than merely restating the still image. Break the 20-second scene into smaller timed beats, such as 0–5s, 5–10s, 10–15s, and 15–20s. If the video tool has a shorter clip limit, generate multiple continuous clips for that scene and join them during editing:
 - Main character action.
 - Secondary movement (hair, clothes, leaves, animals, clouds).
 - Facial expression and gestures.
